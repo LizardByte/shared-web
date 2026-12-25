@@ -1,5 +1,5 @@
 ---
-remote_theme: LizardByte/jackal@master
+theme: jekyll-theme-jackal
 title: shared-web
 description: A Crowdin language picker for Jackal sites.
 
@@ -12,15 +12,12 @@ jackal:
     - /assets/js/crowdin-init.js
 
 exclude:
-  - Gemfile
-  - Gemfile.lock
   - build
+  - build-site.sh
   - build.js
   - node_modules
   - package.json
   - package-lock.json
-  - shared-web-jekyll.gemspec
 
 plugins:
-  - jekyll-remote-theme
   - jekyll-sitemap
