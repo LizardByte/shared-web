@@ -9,7 +9,7 @@ build:
   tools:
     nodejs: "26"
     python: "miniforge3-26.3"
-    ruby: "3.3"
+    ruby: "4.0"
     rust: "1.96"
   jobs:
     build:
