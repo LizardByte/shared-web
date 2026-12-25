@@ -318,7 +318,7 @@ describe('initCrowdIn', () => {
         );
     });
 
-    it('should leave native positioning in place for Jekyll', () => {
+    it('should leave native positioning in place for Jackal sites', () => {
         const container = document.getElementById('crowdin-language-picker');
         container.classList.add('cr-position-bottom-left');
 
@@ -326,8 +326,21 @@ describe('initCrowdIn', () => {
 
         jest.runAllTimers();
 
+        expect(globalThis.proxyTranslator.init).toHaveBeenCalledWith(expect.objectContaining({
+            position: 'bottom-left',
+            submenuPosition: 'top-left',
+        }));
         expect(container.classList.contains('cr-position-bottom-left')).toBe(true);
         expect(container.classList.contains('dockle-crowdin-picker')).toBe(false);
+    });
+
+    it('should not poll for the picker on Jekyll sites', () => {
+        document.body.innerHTML = '';
+        initCrowdIn('LizardByte-docs', 'jekyll');
+        jest.advanceTimersByTime(0);
+
+        expect(globalThis.proxyTranslator.init).toHaveBeenCalledTimes(1);
+        expect(jest.getTimerCount()).toBe(0);
     });
 
     it('should apply consistent Dockle styling', () => {

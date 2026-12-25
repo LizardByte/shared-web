@@ -1,49 +1,23 @@
 ---
-# See https://github.com/daattali/beautiful-jekyll/blob/master/_config.yml for documented options
+theme: jekyll-theme-jackal
+title: shared-web
+description: A Crowdin language picker for Jackal sites.
 
-remote_theme: LizardByte/beautiful-jekyll-next@master
-title: shared-web Jekyll sample
-author: LizardByte
-avatar: "../avatar.png"
-round-avatar: true
-title-on-all-pages: true
-post_search: false
-edit_page_button: true
-navbar-var-length: true
-keywords: "shared-web, LizardByte, Jekyll, example"
-footer-col: "#242526"
-footer-hover-col: "#28a9e6"
-footer-link-col: "#dfdfdf"
-footer-text-col: "#a8aaa8"
-hover-col: "#28a9e6"
-link-col: "#28a9e6"
-navbar-border-col: "#393a3b"
-navbar-col: "#151515"
-navbar-text-col: "#e4e6eb"
-page-col: "#303436"
-text-col: "#e4e4e4"
-mobile-theme-col: "#05FF3B"
-site-css:
-  - "/assets/shared-web/crowdin-bootstrap-css.css"
-site-js:
-  - "/assets/shared-web/crowdin.js"
-  - "/assets/js/crowdin-init.js"
+jackal:
+  icon: /favicon.ico
+  product:
+    palette: forest
+  scripts:
+    - /assets/shared-web/crowdin.js
+    - /assets/js/crowdin-init.js
 
-# Advanced settings
-timezone: "America/New_York"
-markdown: kramdown
-highlighter: rouge
-permalink: /:year-:month-:day-:title/
-paginate: 5
-kramdown:
-  input: GFM
-
-# Exclude these files from production site
 exclude:
-  - Gemfile
-  - Gemfile.lock
+  - build
+  - build-site.sh
+  - build.js
+  - node_modules
+  - package.json
+  - package-lock.json
 
 plugins:
-  - jekyll-paginate
-  - jekyll-remote-theme
   - jekyll-sitemap
