@@ -10,8 +10,8 @@ const loadScript = require('./load-script');
  */
 const CROWDIN_DIST_MIRROR = 'https://cdn.jsdelivr.net/gh/LizardByte/i18n@dist';
 const CROWDIN_CODE_BLOCK_CLASS = 'crowdin-ignore-code';
-const CROWDIN_PLATFORM_STYLING_MAX_ATTEMPTS = 100;
-const CROWDIN_PLATFORM_STYLING_RETRY_DELAY_MS = 50;
+const DOCKLE_PICKER_MAX_ATTEMPTS = 100;
+const DOCKLE_PICKER_RETRY_DELAY_MS = 50;
 const CROWDIN_WHITESPACE_POST_PROCESSOR = 'crowdin-preserve-whitespace';
 const CROWDIN_WHITESPACE_RENDERERS = new WeakSet();
 
@@ -122,34 +122,17 @@ function _installCrowdinFetchInterceptor() {
 }
 
 /**
- * Re-attempts platform styling while Crowdin inserts the language picker.
- * @param {string} platform - UI platform ('dockle' or 'jekyll').
+ * Move the asynchronous picker into Dockle's sidebar position. Jackal styles
+ * Crowdin's native bottom-left picker directly, without waiting for the DOM.
  * @param {number} attempt - Current retry count.
  */
-function _retryCrowdinPlatformStyling(platform, attempt) {
-    if (attempt >= CROWDIN_PLATFORM_STYLING_MAX_ATTEMPTS) {
-        return;
-    }
-
-    globalThis.setTimeout(function() {
-        _applyCrowdinPlatformStyling(platform, attempt + 1);
-    }, CROWDIN_PLATFORM_STYLING_RETRY_DELAY_MS);
-}
-
-/**
- * Applies platform-specific placement after the Crowdin picker exists.
- * @param {string} platform - UI platform ('dockle' or 'jekyll').
- * @param {number} attempt - Current retry count.
- */
-function _applyCrowdinPlatformStyling(platform, attempt = 0) {
-    if (platform === 'jekyll') {
-        return;
-    }
-
+function _positionDocklePicker(attempt = 0) {
     const container = document.getElementById('crowdin-language-picker');
 
     if (container === null) {
-        _retryCrowdinPlatformStyling(platform, attempt);
+        if (attempt < DOCKLE_PICKER_MAX_ATTEMPTS) {
+            globalThis.setTimeout(() => _positionDocklePicker(attempt + 1), DOCKLE_PICKER_RETRY_DELAY_MS);
+        }
         return;
     }
 
@@ -165,7 +148,7 @@ function _applyCrowdinPlatformStyling(platform, attempt = 0) {
 /**
  * Initializes Crowdin translation widget based on project and UI platform.
  * @param {string} project - Project name ('LizardByte' or 'LizardByte-docs').
- * @param {string} platform - UI platform ('dockle' or 'jekyll').
+ * @param {string} platform - 'jekyll' for Jackal sites or 'dockle' for documentation.
  */
 function initCrowdIn(project = 'LizardByte', platform = 'jekyll') {
     // Input validation
@@ -244,8 +227,9 @@ function initCrowdIn(project = 'LizardByte', platform = 'jekyll') {
             poweredBy: false,
         });
 
-        // Apply styling based on UI framework
-        _applyCrowdinPlatformStyling(platform);
+        if (platform === 'dockle') {
+            _positionDocklePicker();
+        }
     }
 
     function loadCrowdinScript() {

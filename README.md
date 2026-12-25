@@ -66,6 +66,23 @@ icon filenames that contain spaces or other reserved characters.
    npm install @lizardbyte/shared-web --ignore-scripts
    ```
 
+## Crowdin in Jackal
+
+Jackal styles the language picker with each site's palette and follows the
+theme switcher. Keep the two scripts in this order in your Jekyll configuration.
+
+```yaml
+jackal:
+  scripts:
+    - https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@latest/dist/crowdin.js
+    - /assets/js/crowdin-init.js
+```
+
+In `assets/js/crowdin-init.js`, call `globalThis.initCrowdIn('LizardByte', 'jekyll');`.
+Use `'LizardByte-docs'` for the documentation project. If you are migrating from
+Beautiful Jekyll Next, remove the old `crowdin-bootstrap-css.css` link. The
+[Jekyll example](examples/jekyll/index.md) also shows how to serve the script locally.
+
 ## CrowdIn in JSDoc
 
 Create an initializer such as `docs/crowdin-init.js`:

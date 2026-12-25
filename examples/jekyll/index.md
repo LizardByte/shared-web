@@ -1,57 +1,54 @@
 ---
-layout: "page"
-title: "shared-web Jekyll sample"
+layout: page
+title: Crowdin with Jackal
 ---
 
-This is a sample project for Jekyll with Beautiful-Jekyll theme. This project allows you to visualize how the
-widgets appear in a Jekyll site.
+Use the theme switcher in the header, then open the language picker in the
+lower left. The picker follows the site's palette and custom colors in both
+light and dark modes. This page uses Jackal's forest palette.
 
-This will be automatically enabled in our
-[LizardByte.github.io](https://github.com/LizardByte/LizardByte.github.io) repo.
+## Choose a translation project
 
-## CrowdIn
-
-Create an initializer at `assets/js/crowdin-init.js`:
+For the LizardByte website, add this call to `assets/js/crowdin-init.js`.
 
 ```javascript
-globalThis.initCrowdIn('LizardByte-docs', 'jekyll');
+globalThis.initCrowdIn('LizardByte', 'jekyll');
 ```
 
-Then load the CrowdIn assets from either jsDelivr or the installed npm package.
+This sample runs on the documentation site, so its initializer uses
+`'LizardByte-docs'` as the first argument. Both use `'jekyll'` for the native
+floating picker. Jackal supplies the styles.
+
+## Load shared-web
+
+List the shared-web script before the initializer in `_config.yml`. Choose
+one of the following sources.
 
 ### jsDelivr
 
 ```yaml
-site-css:
-  - href: "https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@latest/dist/crowdin-bootstrap-css.css"
-site-js:
-  - href: "https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@latest/dist/crowdin.js"
-  - "/assets/js/crowdin-init.js"
+jackal:
+  scripts:
+    - https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@latest/dist/crowdin.js
+    - /assets/js/crowdin-init.js
 ```
 
 Replace `latest` with a published package version for immutable URLs.
 
 ### npm
 
-Install the package:
+Install the package as a build dependency.
 
 ```bash
 npm install --save-dev @lizardbyte/shared-web --ignore-scripts
 ```
 
-Copy these package files into `assets/shared-web` as part of the site build:
-
-- `node_modules/@lizardbyte/shared-web/dist/crowdin.js`
-- `node_modules/@lizardbyte/shared-web/dist/crowdin-bootstrap-css.css`
-
-Then use the copied assets in `_config.yml`:
+Copy `node_modules/@lizardbyte/shared-web/dist/crowdin.js` into
+`assets/shared-web/` in the built site, as this sample's `build.js` does.
 
 ```yaml
-site-css:
-  - "/assets/shared-web/crowdin-bootstrap-css.css"
-site-js:
-  - "/assets/shared-web/crowdin.js"
-  - "/assets/js/crowdin-init.js"
+jackal:
+  scripts:
+    - /assets/shared-web/crowdin.js
+    - /assets/js/crowdin-init.js
 ```
-
-This sample's `build.js` demonstrates the copy step.
